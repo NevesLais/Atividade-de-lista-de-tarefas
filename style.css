@@ -1,0 +1,240 @@
+:root {
+    --radius-sm: 8px;
+    --radius-md: 12px;
+
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #57606a;
+    --border: #d0d7de;
+
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-ghost: #eef2ff;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .06);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, .08);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, .10);
+
+    --focus: 0 0 0 3px rgba(79, 70, 229, .25);
+    --ring: 0 0 0 1px var(--primary);
+
+    --transition: 160ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0b1220;
+        --surface: #0f1629;
+        --text: #e5e7eb;
+        --muted: #9aa4b2;
+        --border: #243047;
+
+        --primary: #7c82ff;
+        --primary-hover: #646cff;
+        --primary-ghost: rgba(124, 130, 255, .12);
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, .45);
+        --shadow-lg: 0 12px 32px rgba(0, 0, 0, .5);
+
+        --focus: 0 0 0 3px rgba(124, 130, 255, .3);
+        --ring: 0 0 0 1px var(--primary);
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+::selection {
+    background: var(--primary-ghost);
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    background: radial-gradient(1200px 800px at 20% -10%, rgba(79, 70, 229, .08), transparent 60%),
+        radial-gradient(1000px 600px at 120% 10%, rgba(79, 70, 229, .06), transparent 65%),
+        var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 24px;
+    display: grid;
+    place-items: center;
+    line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    border: 1px solid color-mix(in oklab, var(--border), transparent 40%);
+    backdrop-filter: saturate(1.1);
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: clamp(1.2rem, 1.1rem + 0.6vw, 1.6rem);
+    letter-spacing: -0.01em;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+form input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: color-mix(in oklab, var(--surface), #ffffff 4%);
+    color: var(--text);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+form input::placeholder {
+    color: color-mix(in oklab, var(--muted), transparent 20%);
+}
+
+form input:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: var(--focus), var(--ring);
+}
+
+form button {
+    padding: 12px 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+    color: #fff;
+    cursor: pointer;
+    transition: transform var(--transition), filter var(--transition), box-shadow var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (hover: hover) {
+    form button:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.02);
+    }
+}
+
+form button:active {
+    transform: translateY(0);
+}
+
+form button:focus-visible {
+    box-shadow: var(--focus);
+    outline: none;
+}
+
+.status {
+    display: flex;
+    gap: 16px;
+    margin: 8px 0 16px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.status strong {
+    color: var(--text);
+}
+
+.lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: color-mix(in oklab, var(--surface), #ffffff 2%);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition), background var(--transition);
+}
+
+@media (hover: hover) {
+    .item:hover {
+        border-color: color-mix(in oklab, var(--primary), var(--border) 70%);
+        box-shadow: var(--shadow-sm);
+        transform: translateY(-1px);
+    }
+}
+
+.texto {
+    margin-right: 12px;
+    font-size: 0.98rem;
+}
+
+.acoes {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    background: color-mix(in oklab, var(--surface), #ffffff 4%);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    color: var(--text);
+}
+
+@media (hover: hover) {
+    .btn:hover {
+        background: var(--primary-ghost);
+        border-color: color-mix(in oklab, var(--primary), var(--border) 65%);
+        transform: translateY(-1px);
+    }
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+}
+
+.concluido .texto {
+    text-decoration: line-through;
+    color: color-mix(in oklab, var(--muted), #6e7781 20%);
+}
+
+@media (max-width: 380px) {
+    .acoes {
+        gap: 6px;
+    }
+
+    .btn {
+        padding: 7px 10px;
+    }
+}
